@@ -12,8 +12,12 @@ pub const PAGE_LINKS: [(&str, &str); 4] = [
     ("Contact", CONTACT_ID),
 ];
 
-/// 本編ページのルーター内パス（`Router base` からの相対）。
-pub const INDEX_PATH: &str = "/index.php";
+/// ルーターの base。`Trunk.toml` の `public_url` と揃える。
+pub const BASE_PATH: &str = "/portfolio";
+
+/// 本編ページのパス（base 込み）。
+/// `<A>` は `/` で始まる href に `Router base` を足さないので、base を含めて書く。
+pub const INDEX_PATH: &str = "/portfolio/index.php";
 
 /// 本編ページの絶対 URL。`/` と 404 から戻るリンクはルーター内パスだとうまく遷移しないため、こちらを使う。
 pub const INDEX_URL: &str = "https://taitan291.github.io/portfolio/index.php";
